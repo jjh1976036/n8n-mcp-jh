@@ -24,6 +24,7 @@ import { isN8nApiConfigured } from '../config/n8n-api';
 import * as n8nHandlers from './handlers-n8n-manager';
 import { handleUpdatePartialWorkflow } from './handlers-workflow-diff';
 import { getToolDocumentation, getToolsOverview } from './tools-documentation';
+import { handleAutoGenAgentTool } from './tools-autogen-agent';
 import { PROJECT_VERSION } from '../utils/version';
 import { normalizeNodeType, getNodeTypeAlternatives, getWorkflowNodeType } from '../utils/node-utils';
 
@@ -274,6 +275,17 @@ export class N8NDocumentationMCPServer {
         return n8nHandlers.handleListAvailableTools();
       case 'n8n_diagnostic':
         return n8nHandlers.handleDiagnostic({ params: { arguments: args } });
+
+      // AutoGen Agent Tools
+      case 'autogen_execute_workflow':
+      case 'autogen_get_workflow_status':
+      case 'autogen_get_all_statuses':
+      case 'autogen_get_agents_info':
+      case 'autogen_test_connection':
+      case 'autogen_get_server_config':
+      case 'autogen_quick_analysis':
+      case 'autogen_format_for_n8n':
+        return handleAutoGenAgentTool(name, args);
         
       default:
         throw new Error(`Unknown tool: ${name}`);

@@ -106,3 +106,71 @@ n8n-mcp-wrapper.sh
 
 # Package tarballs
 *.tgz
+
+# Security - Auth tokens and sensitive data
+AUTH_TOKEN*
+*.token
+*.key
+*.pem
+*.p12
+*.pfx
+.auth
+auth/
+credentials/
+secrets/
+
+# Personal configurations and scripts
+claude_desktop_config_personal.json
+*-personal.*
+*_personal.*
+personal-*
+my-*
+
+# Backup and temporary database files
+*.db.backup
+*.db.tmp
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+
+# User-specific directories and files
+user-data/
+user-configs/
+cache/
+.cache/
+
+# Runtime and process files
+*.pid
+*.lock
+.pids/
+pids/
+
+# OS specific files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# IDE specific (additional)
+.vscode/settings.json
+.vscode/launch.json
+*.sublime-project
+*.sublime-workspace
+
+# Local development
+local/
+dev-*
+development/
+
+# Windows command artifacts
+nul
+set
+
+# Test and debug files
+test-stdio-client.js
+*-test.js
+debug-*

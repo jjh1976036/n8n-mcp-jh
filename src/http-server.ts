@@ -14,6 +14,7 @@ import { isN8nApiConfigured } from './config/n8n-api';
 import dotenv from 'dotenv';
 import { readFileSync } from 'fs';
 import { getStartupBaseUrl, formatEndpointUrls, detectBaseUrl } from './utils/url-detector';
+import { createAutoGenRoutes } from './http-autogen-server';
 
 dotenv.config();
 
@@ -159,6 +160,10 @@ export async function startFixedHTTPServer() {
   // Create a single persistent MCP server instance
   const mcpServer = new N8NDocumentationMCPServer();
   logger.info('Created persistent MCP server instance');
+
+  // Add AutoGen Agent routes
+  createAutoGenRoutes(app);
+  logger.info('AutoGen Agent routes initialized');
 
   // Root endpoint with API information
   app.get('/', (req, res) => {

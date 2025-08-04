@@ -1,4 +1,5 @@
 import { ToolDefinition } from '../types';
+import { autoGenAgentTools } from './tools-autogen-agent';
 
 /**
  * n8n Documentation MCP Tools - FINAL OPTIMIZED VERSION
@@ -412,6 +413,9 @@ export const n8nDocumentationToolsFinal: ToolDefinition[] = [
       required: ['workflow'],
     },
   },
+  
+  // AutoGen Agent Tools
+  ...autoGenAgentTools,
 ];
 
 /**
